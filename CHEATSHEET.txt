@@ -797,6 +797,10 @@
 
     # 查看索引
     curl "http://localhost:9200/_cat/indices?v&h=index,pri,rep,status"
+    curl "http://localhost:9200/_cat/indices?v&health=yellow"
+
+    # 查看索引并以大小排序
+    curl -s "http://localhost:9200/_cat/indices?v&h=index,store.size,docs.count&s=store.size:desc"
 
     # 查看索引设置
     curl localhost:9200/<index name>/_settings 
