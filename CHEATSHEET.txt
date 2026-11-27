@@ -308,6 +308,14 @@
     # take snapshot
     ETCDCTL_API=3 etcdctl --user root:P@ssw0rd --endpoints http://localhost:2379 snapshot save snapshot.db
 
+    # restore(single node)
+    etcdutl snapshot restore /data/etcd-snapshot.db \
+    --name etcd-single \
+    --data-dir /data/etcd \
+    --initial-cluster etcd-single=http://10.0.0.20:2380 \
+    --initial-cluster-token etcd-single-token \
+    --initial-advertise-peer-urls http://10.0.0.20:2380
+
     # check snapshot status
     etcdctl snapshot status snapshot.db -w table
     etcdutl snapshot status snapshot.db -w table
