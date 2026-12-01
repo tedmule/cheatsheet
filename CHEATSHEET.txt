@@ -208,6 +208,9 @@
         # Scale all replicas to 0 in namespace abc
         kubectl scale deployment --all --replicas=0 -n abc
 
+        # list deployment name and image
+        kubectl get deployments -o custom-columns=NAME:.metadata.name,IMAGE:.spec.template.spec.containers[*].image
+
     ====== pod
         kubectl get pod
 
